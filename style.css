@@ -1098,3 +1098,25 @@ dialog.visor button {
         transition-duration: .01ms !important;
     }
 }
+
+/* EFEITO AO ROLAR A PÁGINA */
+
+.revelar {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity 0.9s ease,
+                transform 0.9s ease;
+}
+
+.revelar.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .revelar {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
