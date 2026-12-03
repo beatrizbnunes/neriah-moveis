@@ -1120,3 +1120,47 @@ dialog.visor button {
         transition: none;
     }
 }
+/* =========================================
+   ANIMAÇÃO AO ROLAR A PÁGINA
+========================================= */
+
+.revelar {
+    opacity: 0;
+    translate: 0 40px;
+
+    transition:
+        opacity 0.85s ease,
+        translate 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+
+    transition-delay:
+        var(--atraso, 0ms),
+        var(--atraso, 0ms),
+        0ms,
+        0ms;
+}
+
+.revelar.visivel {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.revelar:focus-within {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0ms;
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .revelar,
+    .revelar.visivel {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+
+}

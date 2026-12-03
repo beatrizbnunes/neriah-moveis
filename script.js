@@ -538,4 +538,69 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
+
+    // ==========================================
+    // 4. ANIMAÇÃO AO ROLAR A PÁGINA
+    // ==========================================
+
+    const elementosScroll = document.querySelectorAll(`
+        .titulo,
+        #sobre p,
+        .card,
+        .galeria-rodape,
+        .catalogo-descricao,
+        .neriah-palco,
+        .neriah-detalhes,
+        .neriah-miniaturas,
+        .catalogo-aviso,
+        .info-card,
+        .footer-container
+    `);
+
+    if ("IntersectionObserver" in window && !movimentoReduzido) {
+
+        const observadorScroll = new IntersectionObserver(
+            entradas => {
+
+                entradas.forEach(entrada => {
+
+                    if (entrada.isIntersecting) {
+
+                        entrada.target.classList.add("visivel");
+
+                        observadorScroll.unobserve(entrada.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.05
+            }
+        );
+
+        elementosScroll.forEach(elemento => {
+
+            elemento.classList.add("revelar");
+
+            observadorScroll.observe(elemento);
+
+        });
+
+        document.querySelectorAll(".galeria").forEach(galeria => {
+
+            galeria.querySelectorAll(".card").forEach((card, indice) => {
+
+                card.style.setProperty(
+                    "--atraso",
+                    `${(indice % 4) * 120}ms`
+                );
+
+            });
+
+        });
+
+    }
+
 });
