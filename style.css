@@ -1297,3 +1297,37 @@ dialog.visor button {
         animation: none;
     }
 }
+
+#inicio {
+    --altura-degrade: 120px;
+    position: relative;
+    isolation: isolate;
+    background-image: none;
+}
+
+#inicio::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)),
+        url("banner.png") center / cover no-repeat;
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 calc(100% - var(--altura-degrade)),
+        transparent
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        #000 calc(100% - var(--altura-degrade)),
+        transparent
+    );
+}
+
+@media (max-width: 768px) {
+    #inicio {
+        --altura-degrade: 80px;
+    }
+}
