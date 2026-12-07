@@ -1232,3 +1232,68 @@ dialog.visor button {
         outline-offset: 2px;
     }
 }
+
+@media (max-width: 768px) {
+    .menu-mobile:not([hidden]) {
+        border-color: transparent;
+        padding-inline: 8px;
+        font-size: .9rem;
+    }
+
+    .menu-mobile[aria-expanded="true"] {
+        background: rgba(62, 39, 26, .06);
+    }
+
+    header .menu-mobile:not([hidden]) + #menu-principal {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 5%;
+        width: min(220px, 90%);
+        padding: 6px 8px;
+        border: 1px solid rgba(62, 39, 26, .12);
+        border-radius: 12px;
+        background: #f6ecdd;
+        box-shadow: 0 8px 24px rgba(62, 39, 26, .14);
+    }
+
+    header #menu-principal a {
+        min-height: 44px;
+        padding: 6px 12px;
+        border: 0;
+        border-radius: 6px;
+        font-size: .9rem;
+        letter-spacing: normal;
+    }
+
+    header #menu-principal a:active {
+        background: rgba(62, 39, 26, .08);
+    }
+
+    .menu-mobile[aria-expanded="true"] + #menu-principal a {
+        animation: neriah-aparecer-link 230ms ease-out both;
+        animation-delay: calc(var(--ordem, 0) * 40ms);
+    }
+
+    #menu-principal a:nth-child(2) { --ordem: 1; }
+    #menu-principal a:nth-child(3) { --ordem: 2; }
+    #menu-principal a:nth-child(4) { --ordem: 3; }
+    #menu-principal a:nth-child(5) { --ordem: 4; }
+    #menu-principal a:nth-child(6) { --ordem: 5; }
+
+    @keyframes neriah-aparecer-link {
+        from {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .menu-mobile[aria-expanded="true"] + #menu-principal a {
+        animation: none;
+    }
+}
