@@ -1164,3 +1164,71 @@ dialog.visor button {
     }
 
 }
+
+.menu-mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 12px;
+        padding: 10px 5%;
+    }
+
+    header .logo {
+        width: clamp(105px, 36vw, 145px);
+        margin: 0;
+    }
+
+    .menu-mobile:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 12px;
+        border: 1px solid var(--borda);
+        border-radius: 6px;
+        background: transparent;
+        color: var(--marrom);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .menu-mobile:not([hidden])[aria-expanded="false"] + #menu-principal {
+        display: none;
+    }
+
+    header #menu-principal {
+        flex: 0 0 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border-top: 1px solid var(--borda);
+    }
+
+    header #menu-principal a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 6px 12px;
+        font-size: .95rem;
+    }
+
+    #menu-principal a + a {
+        border-top: 1px solid var(--borda);
+    }
+
+    #menu-principal a::after {
+        display: none;
+    }
+
+    .menu-mobile:focus-visible,
+    #menu-principal a:focus-visible {
+        outline: 2px solid var(--marrom);
+        outline-offset: 2px;
+    }
+}

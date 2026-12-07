@@ -22,19 +22,57 @@
 
     <!-- CABEÇALHO -->
     <header>
-        <a href="#inicio" aria-label="Neriah Móveis - Início">
-            <img src="logo.png" alt="Logo Neriah Móveis" class="logo">
-        </a>
+    <a href="#inicio" aria-label="Neriah Móveis - Início">
+        <img src="logo.png" alt="Logo Neriah Móveis" class="logo">
+    </a>
 
-        <nav aria-label="Navegação principal">
-            <a href="#inicio">Início</a>
-            <a href="#sobre">Sobre Nós</a>
-            <a href="#galeria">Galeria</a>
-            <a href="#catalogo-cores">Cores</a>
-            <a href="#localizacao">Localização</a>
-            <a href="#contato">Contato</a>
-        </nav>
-    </header>
+    <button class="menu-mobile" type="button" aria-controls="menu-principal" aria-expanded="false" hidden>
+        <span aria-hidden="true">☰</span> Menu
+    </button>
+
+    <nav id="menu-principal" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre Nós</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#catalogo-cores">Cores</a>
+        <a href="#localizacao">Localização</a>
+        <a href="#contato">Contato</a>
+    </nav>
+</header>
+
+<script>
+    {
+        const botaoMenu = document.querySelector('.menu-mobile');
+        const menuPrincipal = document.getElementById('menu-principal');
+        const telaCelular = window.matchMedia('(max-width: 768px)');
+
+        function definirMenuAberto(aberto) {
+            botaoMenu.setAttribute('aria-expanded', String(aberto));
+        }
+
+        botaoMenu.addEventListener('click', () => {
+            definirMenuAberto(botaoMenu.getAttribute('aria-expanded') === 'false');
+        });
+
+        menuPrincipal.addEventListener('click', (evento) => {
+            if (telaCelular.matches && evento.target.closest('a')) {
+                definirMenuAberto(false);
+                botaoMenu.focus({ preventScroll: true });
+            }
+        });
+
+        document.addEventListener('keydown', (evento) => {
+            if (evento.key === 'Escape' && telaCelular.matches &&
+                botaoMenu.getAttribute('aria-expanded') === 'true') {
+                definirMenuAberto(false);
+                botaoMenu.focus();
+            }
+        });
+
+        telaCelular.addEventListener('change', () => definirMenuAberto(false));
+        botaoMenu.hidden = false;
+    }
+</script>
 
     <main>
 
