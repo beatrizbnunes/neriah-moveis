@@ -1331,3 +1331,15 @@ dialog.visor button {
         --altura-degrade: 80px;
     }
 }
+
+@media (max-width: 600px) {
+    #galeria .galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #galeria .card h3 {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+}
