@@ -1425,3 +1425,37 @@ dialog.visor button {
         height: 44px;
     }
 }
+
+/* Cards da galeria da página inicial */
+#galeria .galeria {
+    align-items: stretch;
+    grid-auto-rows: 1fr;
+}
+
+#galeria .card {
+    display: flex;
+    flex-direction: column;
+}
+
+#galeria .card > .foto-produto {
+    flex-shrink: 0;
+}
+
+#galeria .card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+#galeria .card h3 {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
