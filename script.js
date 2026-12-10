@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             nome: "Aurora-05",
-            imagem: "Aurora-05.jpg",
+            imagem: "aurora-5.jpeg",
             cor: "#a69a89"
         },
 
