@@ -1459,3 +1459,93 @@ dialog.visor button {
     text-align: center;
     overflow-wrap: anywhere;
 }
+
+/* AJUSTE DE LOCALIZAÇÃO E CONTATO */
+
+.informacoes-container .info-card {
+    padding: 30px 24px;
+}
+
+.informacoes-container .info-card .titulo {
+    margin-bottom: 24px;
+}
+
+#contato .info-conteudo {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto 16px;
+    text-align: left;
+}
+
+#contato .info-icone {
+    width: 32px;
+    font-size: 24px;
+    text-align: center;
+}
+
+#contato .info-conteudo p {
+    line-height: 1.65;
+    font-size: .9rem;
+    overflow-wrap: anywhere;
+}
+
+#contato .contato-botoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+#contato .contato-botoes .info-botao {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 6px;
+    font-size: .8rem;
+    letter-spacing: 0;
+    gap: 6px;
+}
+
+/* LOCALIZAÇÃO */
+
+#localizacao .info-conteudo {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#localizacao .info-icone {
+    width: auto;
+    font-size: 32px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    .informacoes-container {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+    }
+}
+
+@media (max-width: 768px) {
+    .informacoes-container .info-card {
+        padding: 26px 20px;
+    }
+
+    #contato .contato-botoes {
+        grid-template-columns: 1fr;
+    }
+
+    #contato .contato-botoes .info-botao {
+        font-size: .9rem;
+        min-height: 44px;
+    }
+}
