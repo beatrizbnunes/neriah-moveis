@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -92,6 +93,7 @@
 </head>
 
 <body>
+
     <header>
         <a href="index.html">
             <img src="logo.png" alt="Logo Neriah Móveis" class="logo">
@@ -104,6 +106,7 @@
 
     <main>
         <section id="galeria">
+
             <h1 class="titulo">Galeria Completa</h1>
 
             <nav class="categorias" aria-label="Categorias de móveis">
@@ -112,10 +115,14 @@
                 <a href="#conjuntos">Conjuntos</a>
             </nav>
 
+            <!-- ================= CADEIRAS ================= -->
+
             <section id="cadeiras" class="categoria" aria-labelledby="titulo-cadeiras">
+
                 <h2 id="titulo-cadeiras">Cadeiras</h2>
 
                 <div class="galeria">
+
                     <article class="card">
                         <img src="cadeira-bellagio.jpeg" alt="Cadeira Bellagio" loading="lazy" width="1000" height="1250">
                         <h3>Cadeira Bellagio</h3>
@@ -175,13 +182,18 @@
                         <img src="poltrona-san-remo.jpeg" alt="Poltrona San Remo" loading="lazy" width="1000" height="1250">
                         <h3>Poltrona San Remo</h3>
                     </article>
+
                 </div>
             </section>
 
+            <!-- ================= MESAS ================= -->
+
             <section id="mesas" class="categoria" aria-labelledby="titulo-mesas">
+
                 <h2 id="titulo-mesas">Mesas</h2>
 
                 <div class="galeria">
+
                     <article class="card">
                         <img src="mesa-alvorada.jpeg" alt="Mesa Alvorada" loading="lazy" width="1000" height="1250">
                         <h3>Mesa Alvorada</h3>
@@ -198,23 +210,28 @@
                     </article>
 
                     <article class="card">
-                        <img src="mesa-pao-de-acucar.jpg" alt="Mesa Pao de açucar" loading="lazy" width="1000" height="1250">
-                        <h3>Mesa Pão de açucar</h3>
+                        <img src="mesa-pao-de-acucar.jpg" alt="Mesa Pão de Açúcar" loading="lazy" width="1000" height="1250">
+                        <h3>Mesa Pão de Açúcar</h3>
                     </article>
+
                 </div>
             </section>
 
+            <!-- ================= CONJUNTOS ================= -->
+
             <section id="conjuntos" class="categoria" aria-labelledby="titulo-conjuntos">
+
                 <h2 id="titulo-conjuntos">Conjuntos</h2>
 
                 <div class="galeria">
+
                     <article class="card">
                         <img src="conjunto-aurora (1).jpeg" alt="Conjunto Aurora" loading="lazy" width="1000" height="1250">
                         <h3>Conjunto Aurora</h3>
                     </article>
 
                     <article class="card">
-                        <img src="conjunto-orbita (1).jpeg"Conjunto Órbita" loading="lazy" width="1000" height="1250">
+                        <img src="conjunto-orbita (1).jpeg" alt="Conjunto Órbita" loading="lazy" width="1000" height="1250">
                         <h3>Conjunto Órbita</h3>
                     </article>
 
@@ -228,14 +245,39 @@
                         <h3>Conjunto Siena</h3>
                     </article>
 
+                    <article class="card">
+                        <img src="conjunto-serena.png" alt="Conjunto Serena" loading="lazy" width="1000" height="1250">
+                        <h3>Conjunto Serena</h3>
+                    </article>
+
+                    <article class="card">
+                        <img src="conjunto-magnolia.png" alt="Conjunto Magnólia" loading="lazy" width="1000" height="1250">
+                        <h3>Conjunto Magnólia</h3>
+                    </article>
+
+                    <article class="card">
+                        <img src="conjunto-ravena.png" alt="Conjunto Ravena" loading="lazy" width="1000" height="1250">
+                        <h3>Conjunto Ravena</h3>
+                    </article>
+
+                    <article class="card">
+                        <img src="conjunto-harmonia.png" alt="Conjunto Harmonia" loading="lazy" width="1000" height="1250">
+                        <h3>Conjunto Harmonia</h3>
+                    </article>
+
                 </div>
             </section>
+
+            <!-- ================= VOLTAR ================= -->
 
             <div class="galeria-rodape">
                 <a href="index.html" class="botao">Voltar à página inicial</a>
             </div>
+
         </section>
     </main>
+
+    <!-- ================= RODAPÉ ================= -->
 
     <footer>
         <h3>Neriah Móveis</h3>
@@ -246,18 +288,25 @@
         </div>
     </footer>
 
+    <!-- ================= JAVASCRIPT ================= -->
+
     <script>
-        const linksCategorias = [...document.querySelectorAll('#galeria .categorias a')];
+        const linksCategorias = [
+            ...document.querySelectorAll('#galeria .categorias a')
+        ];
+
         const paineisCategorias = linksCategorias.map(link =>
             document.getElementById(link.hash.slice(1))
         );
 
         function atualizarCategoria() {
-            const linkAtivo = linksCategorias.find(link => link.hash === window.location.hash)
-                ?? linksCategorias[0];
+            const linkAtivo = linksCategorias.find(
+                link => link.hash === window.location.hash
+            ) ?? linksCategorias[0];
 
             linksCategorias.forEach((link, indice) => {
                 const ativo = link === linkAtivo;
+
                 paineisCategorias[indice].hidden = !ativo;
 
                 if (ativo) {
@@ -270,7 +319,13 @@
 
         linksCategorias.forEach(link => {
             link.addEventListener('click', evento => {
-                if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) {
+
+                if (
+                    evento.ctrlKey ||
+                    evento.metaKey ||
+                    evento.shiftKey ||
+                    evento.altKey
+                ) {
                     return;
                 }
 
@@ -286,7 +341,9 @@
 
         window.addEventListener('hashchange', atualizarCategoria);
         window.addEventListener('popstate', atualizarCategoria);
+
         atualizarCategoria();
     </script>
+
 </body>
 </html>
